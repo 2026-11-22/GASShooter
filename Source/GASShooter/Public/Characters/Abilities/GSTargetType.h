@@ -12,11 +12,11 @@ struct FGameplayEventData;
 
 
 /**
- * Class that is used to determine targeting for abilities
- * It is meant to be blueprinted to run target logic
- * This does not subclass GameplayAbilityTargetActor because this class is never instanced into the world
- * This can be used as a basis for a game-specific targeting blueprint
- * If your targeting is more complicated you may need to instance into the world once or as a pooled actor
+ * 用于确定能力目标的基类
+ * 旨在被蓝图化以运行目标选择逻辑
+ * 此类不继承自 GameplayAbilityTargetActor，因为它永远不会被实例化到世界中
+ * 可作为游戏特定目标选择蓝图的基础
+ * 如果目标选择逻辑更复杂，可能需要将其作为池化 actor 实例化到世界中
  */
 UCLASS(Blueprintable, meta = (ShowWorldContextPin))
 class GASSHOOTER_API UGSTargetType : public UObject
@@ -24,39 +24,39 @@ class GASSHOOTER_API UGSTargetType : public UObject
 	GENERATED_BODY()
 
 public:
-	// Constructor and overrides
+	// 构造函数和重写
 	UGSTargetType() {}
 
-	/** Called to determine targets to apply gameplay effects to */
+	/** 用于确定应用游戏效果的目标 */
 	UFUNCTION(BlueprintNativeEvent)
 	void GetTargets(AGSCharacterBase* TargetingCharacter, AActor* TargetingActor, FGameplayEventData EventData, TArray<FGameplayAbilityTargetDataHandle>& OutTargetData, TArray<FHitResult>& OutHitResults, TArray<AActor*>& OutActors) const;
 	virtual void GetTargets_Implementation(AGSCharacterBase* TargetingCharacter, AActor* TargetingActor, FGameplayEventData EventData, TArray<FGameplayAbilityTargetDataHandle>& OutTargetData, TArray<FHitResult>& OutHitResults, TArray<AActor*>& OutActors) const;
 };
 
-/** Trivial target type that uses the owner */
+/** 简单的目标类型，使用能力拥有者作为目标 */
 UCLASS(NotBlueprintable)
 class GASSHOOTER_API UGSTargetType_UseOwner : public UGSTargetType
 {
 	GENERATED_BODY()
 
 public:
-	// Constructor and overrides
+	// 构造函数和重写
 	UGSTargetType_UseOwner() {}
 
-	/** Uses the passed in event data */
+	/** 使用传入的事件数据 */
 	virtual void GetTargets_Implementation(AGSCharacterBase* TargetingCharacter, AActor* TargetingActor, FGameplayEventData EventData, TArray<FGameplayAbilityTargetDataHandle>& OutTargetData, TArray<FHitResult>& OutHitResults, TArray<AActor*>& OutActors) const override;
 };
 
-/** Trivial target type that pulls the target out of the event data */
+/** 简单的目标类型，从事件数据中提取目标 */
 UCLASS(NotBlueprintable)
 class GASSHOOTER_API UGSTargetType_UseEventData : public UGSTargetType
 {
 	GENERATED_BODY()
 
 public:
-	// Constructor and overrides
+	// 构造函数和重写
 	UGSTargetType_UseEventData() {}
 
-	/** Uses the passed in event data */
+	/** 使用传入的事件数据 */
 	virtual void GetTargets_Implementation(AGSCharacterBase* TargetingCharacter, AActor* TargetingActor, FGameplayEventData EventData, TArray<FGameplayAbilityTargetDataHandle>& OutTargetData, TArray<FHitResult>& OutHitResults, TArray<AActor*>& OutActors) const override;
 };
