@@ -14,11 +14,11 @@ UGSGA_CharacterJump::UGSGA_CharacterJump()
     // 设置能力输入ID为跳跃
     AbilityInputID = EGSAbilityInputID::Jump;
     
-    // 设置实例化策略为非实例化，意味着这个能力不会为每个激活创建单独的实例
-    InstancingPolicy = EGameplayAbilityInstancingPolicy::NonInstanced;
+    // UE 5.9 起 NonInstanced 已废弃，改为按 Actor 实例化
+    InstancingPolicy = EGameplayAbilityInstancingPolicy::InstancedPerActor;
     
     // 添加能力标签，用于标识和筛选此能力
-    AbilityTags.AddTag(FGameplayTag::RequestGameplayTag(FName("Ability.Jump")));
+    SetAssetTags(FGameplayTagContainer(FGameplayTag::RequestGameplayTag(FName("Ability.Jump"))));
     
     // 移除交互阻塞标签，允许角色在跳跃时仍能与环境交互
     ActivationOwnedTags.RemoveTag(FGameplayTag::RequestGameplayTag("Ability.BlocksInteraction"));

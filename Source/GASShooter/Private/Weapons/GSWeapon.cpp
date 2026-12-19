@@ -25,7 +25,7 @@ AGSWeapon::AGSWeapon()
 	// 使用所有者的相关性检查，优化网络带宽
 	bNetUseOwnerRelevancy = true;
 	// 设置网络更新频率为100Hz，确保武器状态的实时同步
-	NetUpdateFrequency = 100.0f; // 设置为适合您游戏的值
+	SetNetUpdateFrequency(100.0f); // 设置为适合您游戏的值
 	// 控制生成时是否启用碰撞
 	bSpawnWithCollision = true;
 	// 初始化弹药相关属性

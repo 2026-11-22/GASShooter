@@ -2,36 +2,20 @@
 
 // 包含功能库头文件
 #include "GSBlueprintFunctionLibrary.h"
+#include "UnrealEngine.h"
 
 // 获取玩家编辑器窗口角色标识（用于PIE模式下区分客户端/服务器）
 FString UGSBlueprintFunctionLibrary::GetPlayerEditorWindowRole(UWorld* World)
 {
-	FString Prefix;
-	if (World)
+	// UE 5.9 移除了对 GPlayInEditorID 的公开访问，改用引擎提供的世界调试字符串
+	// 返回形如 "Client 1" / "Listen Server" / "Standalone" 的标识
+	if (World && World->WorldType == EWorldType::PIE)
 	{
-		// 检查是否在PIE（Play In Editor）模式下
-		if (World->WorldType == EWorldType::PIE)
-		{
-			// 根据网络模式返回不同的前缀标识
-			switch (World->GetNetMode())
-			{
-			case NM_Client:
-				// 客户端模式，显示客户端ID
-				Prefix = FString::Printf(TEXT("Client %d "), GPlayInEditorID - 1);
-				break;
-			case NM_DedicatedServer:
-			case NM_ListenServer:
-				// 服务器模式
-				Prefix = FString::Printf(TEXT("Server "));
-				break;
-			case NM_Standalone:
-				// 独立模式，无前缀
-				break;
-			}
-		}
+		const FString DebugString = GetDebugStringForWorld(World);
+		return DebugString == TEXT("Standalone") ? FString() : DebugString + TEXT(" ");
 	}
 
-	return Prefix;
+	return FString();
 }
 
 // 通过能力句柄获取主能力实例

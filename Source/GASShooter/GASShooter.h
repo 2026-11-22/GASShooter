@@ -6,12 +6,12 @@
 
 // 获取当前Actor的网络角色（NetRole）并转换为FString格式
 // 用法示例：在调试日志中输出当前Actor的网络角色
-#define ACTOR_ROLE_FSTRING *(FindObject<UEnum>(nullptr, TEXT("/Script/Engine.ENetRole"), true)->GetNameStringByValue(GetLocalRole()))
+#define ACTOR_ROLE_FSTRING *(FindObject<UEnum>(nullptr, TEXT("/Script/Engine.ENetRole"), EFindObjectFlags::ExactClass)->GetNameStringByValue(GetLocalRole()))
 
 // 获取指定Actor的网络角色（NetRole）并转换为FString格式
 // 参数：Actor - 要查询网络角色的Actor实例
 // 用法示例：在调试日志中输出其他Actor的网络角色
-#define GET_ACTOR_ROLE_FSTRING(Actor) *(FindObject<UEnum>(nullptr, TEXT("/Script/Engine.ENetRole"), true)->GetNameStringByValue(Actor->GetLocalRole()))
+#define GET_ACTOR_ROLE_FSTRING(Actor) *(FindObject<UEnum>(nullptr, TEXT("/Script/Engine.ENetRole"), EFindObjectFlags::ExactClass)->GetNameStringByValue(Actor->GetLocalRole()))
 
 // 定义自定义碰撞通道，用于游戏中不同类型对象的碰撞检测
 // 能力系统碰撞通道 - 用于能力相关的碰撞检测

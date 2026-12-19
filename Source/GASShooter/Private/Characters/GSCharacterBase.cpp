@@ -175,7 +175,7 @@ void AGSCharacterBase::AddDamageNumber(float Damage, FGameplayTagContainer Damag
 	// 如果伤害数字计时器未激活，则启动它
 	if (!GetWorldTimerManager().IsTimerActive(DamageNumberTimer))
 	{
-		GetWorldTimerManager().SetTimer(DamageNumberTimer, this, &AGSCharacterBase::ShowDamageNumber, 0.1, true, 0.0f);
+		GetWorldTimerManager().SetTimer(DamageNumberTimer, this, &AGSCharacterBase::ShowDamageNumber, 0.1f, true, 0.0f);
 	}
 }
 

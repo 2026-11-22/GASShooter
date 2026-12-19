@@ -23,5 +23,5 @@ AGSProjectile::AGSProjectile()
 
 	// 临时设置网络更新频率为100Hz
 	// TODO：根据实际游戏需求调整为更合适的值，过高的更新频率可能增加网络负载
-	NetUpdateFrequency = 100.0f;
+	SetNetUpdateFrequency(100.0f);
 }

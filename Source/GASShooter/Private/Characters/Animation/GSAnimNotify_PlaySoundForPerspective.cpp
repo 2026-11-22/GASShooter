@@ -24,8 +24,9 @@ UGSAnimNotify_PlaySoundForPerspective::UGSAnimNotify_PlaySoundForPerspective()
  * 
  * @param MeshComp 骨架网格组件，通常是角色的Mesh
  * @param Animation 当前播放的动画序列
+ * @param EventReference 动画通知事件引用
  */
-void UGSAnimNotify_PlaySoundForPerspective::Notify(USkeletalMeshComponent* MeshComp, UAnimSequenceBase* Animation)
+void UGSAnimNotify_PlaySoundForPerspective::Notify(USkeletalMeshComponent* MeshComp, UAnimSequenceBase* Animation, const FAnimNotifyEventReference& EventReference)
 {
     // 不要调用父类的Notify方法，以避免回调到蓝图
 	USoundBase* SoundToPlay = Sound;

@@ -33,6 +33,7 @@ public:
 	 * 
 	 * @param MeshComp 角色的骨骼网格组件，用于获取角色信息
 	 * @param Animation 当前播放的动画序列
+	 * @param EventReference 动画通知事件引用（UE 5.9 起 Notify 签名新增）
 	 */
-	virtual void Notify(USkeletalMeshComponent* MeshComp, UAnimSequenceBase* Animation) override;
+	virtual void Notify(USkeletalMeshComponent* MeshComp, UAnimSequenceBase* Animation, const FAnimNotifyEventReference& EventReference) override;
 };

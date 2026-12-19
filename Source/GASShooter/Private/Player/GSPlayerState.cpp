@@ -36,7 +36,7 @@ AGSPlayerState::AGSPlayerState()
 	// 将PlayerState的NetUpdateFrequency设置为与Character相同。
 	// 默认情况下PlayerStates的更新频率非常低，会在能力系统中引入明显的延迟。
 	// 100对于发布游戏可能太高，可以根据需要调整。
-	NetUpdateFrequency = 100.0f;
+	SetNetUpdateFrequency(100.0f);
 
 	// 设置游戏标签
 	DeadTag = FGameplayTag::RequestGameplayTag("State.Dead");
