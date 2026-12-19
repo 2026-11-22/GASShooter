@@ -1020,13 +1020,17 @@ void AGSHeroCharacter::InitializeFloatingStatusBar()
 			UIFloatingStatusBar = CreateWidget<UGSFloatingStatusBarWidget>(PC, UIFloatingStatusBarClass);
 			if (UIFloatingStatusBar && UIFloatingStatusBarComponent)
 			{
+				// 必须在 SetWidget 触发控件 Construct 之前设置拥有者，
+				// 否则浮动状态栏在 Construct 里读不到 OwningCharacter，
+				// 属性变化监听不会注册，血条/护盾条就不会随受伤刷新。
+				UIFloatingStatusBar->OwningCharacter = this;
+
 				UIFloatingStatusBarComponent->SetWidget(UIFloatingStatusBar);
 
 				// 设置浮动状态栏的初始值
 				UIFloatingStatusBar->SetHealthPercentage(GetHealth() / GetMaxHealth());
 				UIFloatingStatusBar->SetManaPercentage(GetMana() / GetMaxMana());
 				UIFloatingStatusBar->SetShieldPercentage(GetShield() / GetMaxShield());
-				UIFloatingStatusBar->OwningCharacter = this;
 				UIFloatingStatusBar->SetCharacterName(CharacterName);
 			}
 		}
