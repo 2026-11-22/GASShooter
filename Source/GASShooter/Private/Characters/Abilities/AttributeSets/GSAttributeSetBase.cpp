@@ -128,9 +128,11 @@ void UGSAttributeSetBase::PostGameplayEffectExecute(const FGameplayEffectModCall
 				WasAlive = TargetCharacter->IsAlive();
 			}
 
-			if (!TargetCharacter->IsAlive())
+			// 使用 WasAlive 判断受伤前的状态，并通过空指针安全的方式记录日志
+			// 原写法直接解引用 TargetCharacter，目标为空时会中断后续扣血流程
+			if (!WasAlive)
 			{
-				//UE_LOG(LogTemp, Warning, TEXT("%s() %s is NOT alive when receiving damage"), *FString(__FUNCTION__), *TargetCharacter->GetName());
+				//UE_LOG(LogTemp, Warning, TEXT("%s() %s is NOT alive when receiving damage"), *FString(__FUNCTION__), *GetNameSafe(TargetCharacter));
 			}
 
 			// 优先将伤害应用于护盾（如果有）
